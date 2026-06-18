@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch Ba Mẹ</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.8; background: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        button { display: block; width: 100%; padding: 20px; margin: 10px 0; font-size: 1.5rem; border: none; border-radius: 15px; cursor: pointer; color: white; }
+        .cty1 { background: #e91e63; } .cty2 { background: #2196f3; }
+        .sang { background: #ff9800; } .ca { background: #607d8b; }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <h1>Ba chọn công ty:</h1>
+        <button class="cty1" onclick="chonCty('Cty A')">🏢 Công ty A</button>
+        <button class="cty2" onclick="chonCty('Cty B')">🏢 Công ty B</button>
+    </div>
+
+    <div id="lich" class="card" style="display:none;">
+        <h2 id="ten-cty"></h2>
+        <button class="sang" onclick="xem('sang')">☀️ Lịch Sáng</button>
+        <button class="ca" onclick="xem('ca')">🌙 Lịch Ca</button>
+        <div id="noi-dung" style="font-size: 1.3rem; margin-top:20px;"></div>
+        <button onclick="location.reload()" style="background:#999; font-size: 1rem;">Quay lại</button>
+    </div>
+
+    <script>
+        // SỬA LỊCH Ở ĐÂY:
+        const data = {
+            "Cty A": { sang: ["05:00 Dậy", "06:00 Làm"], ca: ["14:00 Vào ca", "22:00 Về"] },
+            "Cty B": { sang: ["04:30 Dậy", "05:30 Làm"], ca: ["13:00 Vào ca", "21:00 Về"] }
+        };
+
+        let cty = "";
+        function chonCty(ten) { cty = ten; document.getElementById('app').style.display = 'none'; document.getElementById('lich').style.display = 'block'; document.getElementById('ten-cty').innerText = ten; }
+        function xem(loai) { document.getElementById('noi-dung').innerHTML = data[cty][loai].map(i => `<div>✅ ${i}</div>`).join(''); }
+    </script>
+</body>
+</html>
